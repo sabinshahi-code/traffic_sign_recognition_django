@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% load i18n %}
-<div class="container result-container text-center">
 {% load quiz_tags %}
 {% block title %}
 {% trans "Result of" %} {{ sitting.quiz.title }} {% trans "for" %} {{ sitting.user }}
 {% endblock %}
 
 {% block content %}
-<h2>{% trans "Quiz title" %}: {{ sitting.quiz.title }}</h2>
+<div class="container result-container text-left">
+<h2>{% trans "Quiz Title" %}: {{ sitting.quiz.title }}</h2>
 <h3>{% trans "Category" %}: {{ sitting.quiz.category }}</h3>
 <p>{{ sitting.quiz.description }}</p>
 <hr>
@@ -39,19 +39,19 @@
 	  <td>{{ question|answer_choice_to_string:question.user_answer }}</td>
 	  <td>
 		{% if question.id in sitting.get_incorrect_questions %}
-		  <p>{% trans "incorrect" %}</p>
+		  <p class='btn btn-danger'>{% trans "incorrect" %}</p>
 		{% else %}
-		  <p>{% trans "Correct" %}</p>
+		  <p class='btn btn-success'>{% trans "Correct" %}</p>
 		{% endif %}
 	  </td>
 	  <td>
 		<form action="" method="POST">{% csrf_token %}
 		  <input type=hidden name="qid" value="{{ question.id }}">
-		  <button type="submit" class="btn btn-warning">{% trans "Toggle whether correct" %}</button>
+		  <button type="submit" class="btn btn-success">{% trans "Toggle whether correct" %}</button>
 		</form>
 	  </td>
 	</tr>
-
+</div>
 {% endfor %}
 
   </tbody>

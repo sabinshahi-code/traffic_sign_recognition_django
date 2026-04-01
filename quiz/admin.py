@@ -3,10 +3,10 @@ from django.contrib import admin
 from django.contrib.admin.widgets import FilteredSelectMultiple
 from django.utils.translation import gettext_lazy as _
 
-from .models import Quiz, Category, SubCategory, Progress, Question
+from .models import Quiz, Category, Progress, Question
 from multichoice.models import MCQuestion, Answer
 from true_false.models import TF_Question
-from essay.models import Essay_Question
+# from essay.models import Essay_Question
 
 
 class AnswerInline(admin.TabularInline):
@@ -14,12 +14,7 @@ class AnswerInline(admin.TabularInline):
 
 
 class QuizAdminForm(forms.ModelForm):
-    """
-    below is from
-    http://stackoverflow.com/questions/11657682/
-    django-admin-interface-using-horizontal-filter-with-
-    inline-manytomany-field
-    """
+  
 
     class Meta:
         model = Quiz
@@ -59,10 +54,10 @@ class CategoryAdmin(admin.ModelAdmin):
     search_fields = ('category', )
 
 
-class SubCategoryAdmin(admin.ModelAdmin):
-    search_fields = ('sub_category', )
-    list_display = ('sub_category', 'category',)
-    list_filter = ('category',)
+# class SubCategoryAdmin(admin.ModelAdmin):
+#     search_fields = ('sub_category', )
+#     list_display = ('sub_category', 'category',)
+#     list_filter = ('category',)
 
 
 class MCQuestionAdmin(admin.ModelAdmin):
@@ -95,17 +90,17 @@ class TFQuestionAdmin(admin.ModelAdmin):
     filter_horizontal = ('quiz',)
 
 
-class EssayQuestionAdmin(admin.ModelAdmin):
-    list_display = ('content', 'category', )
-    list_filter = ('category',)
-    fields = ('content', 'category', 'sub_category', 'quiz', 'explanation', )
-    search_fields = ('content', 'explanation')
-    filter_horizontal = ('quiz',)
+# class EssayQuestionAdmin(admin.ModelAdmin):
+#     list_display = ('content', 'category', )
+#     list_filter = ('category',)
+#     fields = ('content', 'category', 'sub_category', 'quiz', 'explanation', )
+#     search_fields = ('content', 'explanation')
+#     filter_horizontal = ('quiz',)
 
 admin.site.register(Quiz, QuizAdmin)
 admin.site.register(Category, CategoryAdmin)
-admin.site.register(SubCategory, SubCategoryAdmin)
+# admin.site.register(SubCategory, SubCategoryAdmin)
 admin.site.register(MCQuestion, MCQuestionAdmin)
 admin.site.register(Progress, ProgressAdmin)
 admin.site.register(TF_Question, TFQuestionAdmin)
-admin.site.register(Essay_Question, EssayQuestionAdmin)
+# admin.site.register(Essay_Question, EssayQuestionAdmin)

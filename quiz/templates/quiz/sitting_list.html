@@ -1,11 +1,13 @@
 {% extends 'base.html' %}
 {% load i18n %}
 {% block title %}{% trans "All Quizzes" %}{% endblock %}
-<div class="container result-container text-center">
 {% block content %}
-<h2>{% trans "List of complete exams" %}</h2>
+<br>
+<hr>
+<center><h2>{% trans "List of completed exams" %}</h2></center>
+<hr>
     {% if sitting_list %}
-
+	<div class="container result-container text-center">
 		<table class="table table-bordered table-striped">
 
 		  <thead>
@@ -19,7 +21,7 @@
 		  </thead>
 
 		  <tbody>
-			<tr>
+			{% comment %} <tr>
 			  <form action="" method="GET">
 				<td><input type="text" name="user_filter" /></td>
 				<td><input type="text" name="quiz_filter" /></td>
@@ -28,7 +30,7 @@
 				<td><button type="submit" class="btn btn-default">{% trans "Filter"%}</button></td>
 			  </form>
 			</tr>
-
+ {% endcomment %}
 
         {% for sitting in sitting_list %}
 

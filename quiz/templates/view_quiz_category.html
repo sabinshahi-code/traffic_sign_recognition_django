@@ -12,7 +12,7 @@
         <ul>
         {% for quiz in quizzes %}
             <li>
-			  <a href="{% url 'quiz_question' quiz_name=quiz.url %}">
+			  <a class='btn btn-success' href="{% url 'quiz_question' quiz_name=quiz.url %}">Click me to/for
 				{{ quiz.title }}
 			  </a>
 			</li>

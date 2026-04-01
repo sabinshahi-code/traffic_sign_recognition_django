@@ -13,11 +13,11 @@
         {% if answer.correct %}
   	    <tr class="success">
   		  <td>{{ answer.content }}</td>
-  		  <td><strong>{% trans "This is the correct answer" %}</strong></td>
+  		  <td class='btn-success'><strong>{% trans "This is the correct answer" %}</strong></td>
         {% else %}
   		<tr>
       	  <td>{{ answer.content }}</td>
-  		  <td>
+  		  <td class='btn-danger'>
   			{% if previous.question_type.MCQuestion %}
   			  {% if answer.id|add:"0" == previous.previous_answer|add:"0" %}
   			    {% trans "This was your answer." %}

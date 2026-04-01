@@ -22,161 +22,9 @@ import requests
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-@csrf_exempt
-def get_coordinates(request):
-    if request.method == 'POST':
-        address = request.POST.get('address')
-        api_key = 'AlzaSyGmYnQ8aLg__TzaEEMLUIoaMqNH1dnZJAD'  # Replace with your own API key
-        url = f'https://maps.googleapis.com/maps/api/geocode/json?address={address}&key={api_key}'
-        try:
-            response = requests.get(url)
-            response.raise_for_status()  # Raise an exception for 4xx or 5xx status codes
-            data = response.json()
-            if data['status'] == 'OK':
-                lat = data['results'][0]['geometry']['location']['lat']
-                lng = data['results'][0]['geometry']['location']['lng']
-                return JsonResponse({'latitude': lat, 'longitude': lng})
-            else:
-                return JsonResponse({'error': 'Invalid address'}, status=400)
-        except requests.exceptions.RequestException as e:
-            return JsonResponse({'error': 'Failed to retrieve coordinates'}, status=500)
-    return HttpResponse('Enter an address to get coordinates')
-
-# def get_coordinates(request):
-#     if request.method == 'POST':
-#         address = request.POST.get('address')
-#         api_key = '362a7487baa25af221c3d5ca35bd1212a9f9312b'  # Replace with your own API key
-#         url = f'https://maps.googleapis.com/maps/api/geocode/json?address={address}&key={api_key}'
-#         response = requests.get(url)
-#         data = response.json()
-#         if data['status'] == 'OK':
-#             lat = data['results'][0]['geometry']['location']['lat']
-#             lng = data['results'][0]['geometry']['location']['lng']
-#             return JsonResponse({'latitude': lat, 'longitude': lng})
-#         else:
-#             return JsonResponse({'error': 'Invalid address'}, status=400)
-#     return HttpResponse('Enter an address to get coordinates')
-
-# def signup_view(request):
-#     if request.method == 'POST':
-#         form = SignUpForm(request.POST)
-#         if form.is_valid():
-#             form.save()
-#             messages.error(request, 'Sign-up, Success.')
-#             return redirect('login')
-#     else:
-#         print('form is invalid')
-#         form = SignUpForm()
-#     return render(request, 'signup.html', {'form': form})
-
-# def login(request):
-#     return render(request, 'index.html', {'username': 'user'})
-
-# def login_view(request):
-#     if request.method == 'POST':
-#         form = LoginForm(request.POST)
-#         if form.is_valid():
-#             print('here')
-#             username = form.cleaned_data['username']
-#             password = form.cleaned_data['password']
-#             user = authenticate(username=username, password=password)
-
-#             if user is not None:
-#                 print('hello')
-#                 login(request, user)
-#                 return redirect(reverse_lazy('index.html'))
-#         else:
-#             print('not working')
-#             form = LoginForm()
-#             return render(request, 'login.html', {'form': form})
-
-# def login_view(request):
-#     if request.method == 'POST':
-#         form = LoginForm(request.POST)
-#         if form.is_valid():
-#             print('hi')
-#             username = form.cleaned_data['username']
-#             password = form.cleaned_data['password']
-#             user = authenticate(username=username, password=password)
-
-#             if user is not None:
-#                 login(request, user)
-#                 return redirect(('login11'))
-#         # else:
-#         #     return render(request, 'login.html', {'form': form})  # Return the form when invalid
-#         else:
-#             messages.error(request, 'Invalid username or password.')
-#             return render(request, 'login.html', {'form': form})
-#     else:
-#         form = LoginForm()
-#         return render(request, 'login.html', {'form': form})
-
-# def login_view(request):
-#     if request.method == 'POST':
-#         form = LoginForm(request.POST)
-#         if form.is_valid():
-#             username = form.cleaned_data['username']
-#             password = form.cleaned_data['password']
-#             user = authenticate(username=username, password=password)
-
-#             if user is not None:
-#                 login(request, user)
-#                 return HttpResponse('hello')
-#         else:
-#             messages.error(request, 'Invalid username or password.')
-#             return render(request, 'login.html', {'form': form})
-#     else:
-#         form = LoginForm()
-#         return render(request, 'login.html', {'form': form})
-
-# def login_view(request):
-#     if request.method == 'POST':
-#         form = LoginForm(request.POST)
-#         if form.is_valid():
-#             username = form.cleaned_data['username']
-#             password = form.cleaned_data['password']
-#             user = authenticate(username=username, password=password)
-
-#             if user is not None:
-#                 login(request, user)
-#                 return redirect('home')  # Redirect to the home page after login
-#             else:
-#                 return HttpResponse('Invalid username or password.')
-#         else:
-#             messages.error(request, 'Invalid username or password.')
-#             return render(request, 'login.html', {'form': form})
-#     else:
-#         form = LoginForm()
-#         return render(request, 'login.html', {'form': form})
-
-
-
-# def login_view(request):
-#     if request.method == 'POST':
-#         form = LoginForm(request.POST)
-#         if form.is_valid():
-#             username = form.cleaned_data['username']
-#             password = form.cleaned_data['password']
-#             user = authenticate(username=username, password=password)
-
-#             if user is not None:
-#                 login(request, user)
-#                 return redirect(('login_index.html'))
-        
-#         messages.error(request, 'Invalid username or password.')
-#         return render(request, 'login.html', {'form': form})
-#     else:
-#         form = LoginForm()
-#         return render(request, 'login.html', {'form': form})
-
-# def logout_view(request):
-#     logout(request)
-#     return redirect('index')
-
-
 
 # Define the path to the model file
-MODEL_PATH = os.path.join('models', 'smodel.keras')
+MODEL_PATH = os.path.join('models', 'tmodel.keras')
 
 # Define the upload folder
 UPLOAD_FOLDER = settings.UPLOAD_FOLDER
@@ -241,6 +89,7 @@ classes = {
 def process_image(image_file: any) -> np.ndarray:
     """Process the image."""
     image = Image.open(image_file)
+    image = image.convert('RGB')
     image = image.resize((30, 30))  # Resize the image
     image = np.array(image) / 255.0  # Normalize the image
     image = np.expand_dims(image, axis=0)  # Add batch dimension

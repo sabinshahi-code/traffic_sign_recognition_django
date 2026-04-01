@@ -126,6 +126,13 @@
                 <p class='nav-link text-dark'> Welcome {{user}}<p>
             </li>
             <li>
+              <li>
+                <li>
+                  <a  class='nav-link' href="{% url 'password_change' %}">Password Change</a>
+              </li>
+              <li>
+            </li>
+            <li>
                 {% comment %} <a class="nav-link" href = "{% url 'logout' %}">logout</a> {% endcomment %}
                 <form action="{% url 'logout' %}" method="post">
                   {% csrf_token %}
@@ -142,7 +149,7 @@
     <!-- Footer -->
     <footer class="footer text-center">
         
-      &copy; 2024 Traffic Sign Recognition. All rights reserved.
+      &copy; 2026 Traffic Sign Recognition. All rights reserved.
   
 </footer>
 

@@ -4,16 +4,15 @@
 
 {% block content %}
 <br>
-<br>
 <hr>
 <h3>WELCOME {{user}}</h3>
-<hr>
 <hr>
 <a class = 'nav-link text-dark ' href='quiz_progress'>Check Your Progress</a>
 <hr>
 <hr>
-<a class='nav-link text-dark' href='quiz_category_list_all'>Go to Quiz Category Lists</a>
+<a class = 'nav-link text-dark ' href='marking/'>If you are admin , check other user's results, here.</a>
 <hr>
+
 <center><h2>{% trans "List of quizzes" %}</h2></center>
     {% if quiz_list %}
 	
@@ -39,7 +38,7 @@
 			  <td>{{ quiz.exam_paper }}</td>
 			  <td>{{ quiz.single_attempt }}</td>
 			  <td>
-				<a href="{% url 'quiz_start_page' slug=quiz.url %}">
+				<a class='btn btn-success' href="{% url 'quiz_start_page' slug=quiz.url %}">
 				  {% trans "View details" %}
 				</a>
 			</tr>

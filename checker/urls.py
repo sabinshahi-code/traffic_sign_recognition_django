@@ -2,18 +2,18 @@ from django.contrib import admin
 from django.urls import path, include
 from .views import checker
 from . import views
-from .views import get_coordinates
 from django.urls import path, include
 from django.views.generic.base import TemplateView
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('',views.index, name ='index' ),
-    path('get_coordinates/', views.get_coordinates, name='get_coordinates'),
     # path('quiz/', include('quiz.urls'), name='quiz'),
     # path('user_profile/', views.user_profile, name='user_profile'),
     # path('admin/', admin.site.urls,),
+    # path('password_change/done/', auth_views.PasswordChangeDoneView.as_view(), name='password_change_done'),
     path('checker/', checker, name = 'checker'),
-    path('', get_coordinates, name ='cords'),
+    # path('password_change/', auth_views.PasswordChangeView.as_view(), name='password_change'),
     # path('accounts/', include('django.contrib.auth.urls')),
     # path('', TemplateView.as_view(template_name='index.html'), name = 'home'),
     # path('user_list/', views.user_list, name = 'user_list'),
